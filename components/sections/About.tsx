@@ -25,6 +25,7 @@ export default function About() {
     { category: 'Databases', proficiency: 85, items: ['SQL', 'PostgreSQL', 'MySQL'], icon: Database },
     { category: 'Analytics', proficiency: 40, items: ['Power BI', 'Excel'], icon: TrendingUp },
     { category: 'Programming', proficiency: 75, items: ['Python', 'Pandas', 'NumPy'], icon: Code },
+    ,
   ]
 
   return (
@@ -69,13 +70,13 @@ export default function About() {
               style={{
                 background: '#0F0F0F',
                 border: '1px solid #2A2520',
-                borderRadius: '4px',
+                borderRadius: '16px',
               }}
             >
-              <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 z-10" style={{ borderColor: '#C9A84C' }} />
-              <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 z-10" style={{ borderColor: '#C9A84C' }} />
-              <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 z-10" style={{ borderColor: '#C9A84C' }} />
-              <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 z-10" style={{ borderColor: '#C9A84C' }} />
+              <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 z-10 rounded-tl-2xl" style={{ borderColor: '#C9A84C' }} />
+              <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 z-10 rounded-tr-2xl" style={{ borderColor: '#C9A84C' }} />
+              <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 z-10 rounded-bl-2xl" style={{ borderColor: '#C9A84C' }} />
+              <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 z-10 rounded-br-2xl" style={{ borderColor: '#C9A84C' }} />
 
               <img
                 src="https://res.cloudinary.com/die3d5pth/image/upload/f_auto,q_auto,e_sharpen:100,g_face,c_fill,w_600,h_600/v1779177885/WhatsApp_Image_2026-05-19_at_11.01.27_nedulm"
@@ -97,7 +98,7 @@ export default function About() {
                     background: '#0F0F0F',
                     border: '1px solid #2A2520',
                     borderTop: '2px solid #C9A84C',
-                    borderRadius: '4px',
+                    borderRadius: '12px',
                   }}
                 >
                   <p className="text-2xl font-bold gradient-text">{stat.value}</p>
@@ -139,7 +140,7 @@ export default function About() {
                       background: '#0F0F0F',
                       border: '1px solid #2A2520',
                       borderLeft: '2px solid #C9A84C',
-                      borderRadius: '4px',
+                      borderRadius: '12px',
                     }}
                     variants={itemVariants}
                     transition={{ delay: index * 0.1 }}

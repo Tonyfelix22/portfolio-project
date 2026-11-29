@@ -109,7 +109,7 @@ export default function Footer() {
           style={{ color: '#5A5040' }}
           variants={itemVariants}
         >
-          <p>© 2026 Data Analyst Portfolio. All rights reserved.</p>
+          <p>© 2026 Data scientist and Engineering Portfolio. All rights reserved.</p>
           <div className="flex items-center gap-2">
             <p>Made with</p>
             <motion.div

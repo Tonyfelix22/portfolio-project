@@ -9,7 +9,7 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  title: 'Felix Maloba | Data Strategist',
+  title: 'Felix Maloba | Data Analyst',
   description: 'Turning raw data into strategic clarity. Premium portfolio of an independent data strategist and analyst.',
   keywords: 'data strategist, data analyst, SQL, Python, Power BI, Tableau, analytics',
   generator: 'Next.js',
