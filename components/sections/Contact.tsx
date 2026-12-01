@@ -60,10 +60,10 @@ export default function Contact() {
           {/* Massive Cinematic Heading */}
           <motion.div className="flex flex-col items-center text-center mb-32" variants={itemVariants}>
             <p className="text-[10px] font-mono tracking-[0.4em] uppercase text-[#D4AF37] mb-8">
-              Initiate Contact
+              I'm Open to Collaborations
             </p>
             <h2 className="text-[15vw] md:text-[12rem] font-heading leading-[0.8] tracking-tighter text-[#F2EFE9] mb-8">
-              Let's <br className="md:hidden" /><span className="italic font-light text-muted">Talk.</span>
+              Reach <br className="md:hidden" /><span className="italic font-light text-muted">Out.</span>
             </h2>
             <p className="text-lg md:text-xl text-muted max-w-2xl leading-relaxed mt-6">
               Whether you have a dataset waiting to be deciphered or a strategic initiative needing analytical rigor, I'm ready to collaborate.
@@ -120,7 +120,7 @@ export default function Contact() {
                   className="pill-button w-max group disabled:opacity-50"
                 >
                   <span className="relative z-10 flex items-center gap-3">
-                    {submitted ? 'TRANSMISSION SENT' : 'TRANSMIT MESSAGE'} 
+                    {submitted ? 'TRANSMISSION SENT' : 'SEND MESSAGE'} 
                     {!submitted && <ArrowUpRight size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />}
                   </span>
                 </button>
@@ -141,7 +141,7 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <p className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted mb-6">Digital Footprint</p>
+                  <p className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted mb-6">My Digital Footprint</p>
                   <div className="flex flex-wrap gap-4">
                     {socialLinks.map((social) => (
                       <a

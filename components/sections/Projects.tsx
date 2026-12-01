@@ -98,7 +98,7 @@ export default function Projects() {
 
                   {/* Image Block */}
                   <div className="w-full md:w-3/5 relative z-10 group cursor-pointer">
-                    <div className="aspect-[4/3] md:aspect-[16/10] bg-[#050505] border border-[#F2EFE9]/10 relative overflow-hidden flex items-center justify-center">
+                    <div className="aspect-[4/3] md:aspect-[16/10] bg-[#050505] border border-[#F2EFE9]/10 rounded-2xl relative overflow-hidden flex items-center justify-center">
                         {/* Minimal data-viz style placeholder */}
                         <div className="absolute inset-0 bg-[linear-gradient(45deg,rgba(212,175,55,0.03)_1px,transparent_1px)] bg-[size:30px_30px] transition-transform duration-700 group-hover:scale-105" />
                         

@@ -31,7 +31,7 @@ export default function Skills() {
     },
     {
       title: 'Business Intelligence',
-      skills: ['Power BI', 'Tableau', 'Looker', 'Advanced Excel', 'DAX'],
+      skills: ['Power BI', 'Tableau', 'Advanced Excel', 'DAX'],
     },
     {
       title: 'Strategy & Analysis',
