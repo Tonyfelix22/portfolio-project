@@ -16,8 +16,6 @@ export default function OtherWorks() {
     visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } },
   }
 
-  const categories = ['all', 'Web Design', 'Creative Coding', 'Open Source', 'Personal Projects']
-
   const works = [
     { id: 1, title: 'Interactive Portfolio Website', description: 'Custom portfolio showcasing data science projects with smooth animations', category: 'Web Design', technologies: ['React', 'Next.js', 'Framer Motion'] },
     { id: 2, title: 'Data Viz Playground', description: 'Interactive tool for experimenting with different data visualization techniques', category: 'Creative Coding', technologies: ['React', 'Recharts', 'D3.js'] },
@@ -26,6 +24,8 @@ export default function OtherWorks() {
     { id: 5, title: 'Generative Art Experiments', description: 'Creative coding projects exploring algorithmic design and motion', category: 'Creative Coding', technologies: ['Canvas', 'Three.js', 'JavaScript'] },
     { id: 6, title: 'Data Pipeline Framework', description: 'Open source framework for building scalable data pipelines', category: 'Open Source', technologies: ['Python', 'Airflow', 'PostgreSQL'] },
   ]
+
+  const categories = ['all', ...Array.from(new Set(works.map((w) => w.category)))]
 
   const filteredWorks = activeCategory === 'all' ? works : works.filter((w) => w.category === activeCategory)
 
@@ -73,15 +73,18 @@ export default function OtherWorks() {
           </motion.div>
 
           {/* Directory List */}
-          <motion.div className="flex flex-col border-t border-[#F2EFE9]/10" variants={containerVariants} key={activeCategory}>
+          <motion.div
+            key={activeCategory}
+            className="flex flex-col border-t border-[#F2EFE9]/10"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+          >
             {filteredWorks.map((work) => (
               <motion.div
                 key={work.id}
                 className="group border-b border-[#F2EFE9]/10 py-8 md:py-10 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:bg-[#F2EFE9]/[0.02] transition-colors relative"
                 variants={itemVariants}
-                layout
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
               >
                 {/* Hover Line */}
                 <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#D4AF37] scale-y-0 group-hover:scale-y-100 transition-transform duration-500 origin-center" />
@@ -114,7 +117,11 @@ export default function OtherWorks() {
           </motion.div>
 
           {filteredWorks.length === 0 && (
-            <motion.div className="text-center py-24" variants={itemVariants}>
+            <motion.div
+              className="text-center py-24"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+            >
               <p className="text-muted font-mono text-sm tracking-widest uppercase">No records found matching criteria.</p>
             </motion.div>
           )}
