@@ -97,7 +97,7 @@ export default function OtherWorks() {
                 <div className="flex flex-col md:flex-row md:items-center justify-between md:justify-end gap-6 md:gap-16 w-full md:w-1/2 pl-4 md:pl-0 pr-4 md:pr-8">
                   <div className="flex flex-wrap gap-2">
                     {work.technologies.slice(0, 2).map((tech) => (
-                      <span key={tech} className="text-[10px] font-mono tracking-widest uppercase text-muted">
+                      <span key={tech} className="text-[10px] font-mono tracking-widest uppercase  px-2.5 py-1 rounded-full border border-[#1F7A6B]/40 text-[#4FB3A0] bg-[#0F3D35]/30">
                         [{tech}]
                       </span>
                     ))}

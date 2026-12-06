@@ -45,10 +45,10 @@ export default function Navbar() {
           
           {/* Status Indicator */}
           <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#D4AF37]/5 border border-[#D4AF37]/20">
-            <div className="relative flex h-1.5 w-1.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF37] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#D4AF37]"></span>
-            </div>
+            <div className="relative flex h-2 w-2">
+  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4FB3A0] opacity-75"></span>
+  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#4FB3A0] shadow-[0_0_10px_3px_#4FB3A0]"></span>
+</div>
             <span className="text-[10px] uppercase tracking-widest text-[#D4AF37] font-medium">Available</span>
           </div>
         </div>

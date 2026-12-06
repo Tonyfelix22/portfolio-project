@@ -5,9 +5,16 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #000000;
+  --background: #0B0A08;
   --foreground: #F2EFE9;
   --muted-gold: #D4AF37;
+  --gold-light: #F7DE8A;
+  --bronze: #8A6A1C;
+  --surface: hsl(38, 25%, 6%);
+  --border: #2A2318;
+  --emerald: #0F3D35;--secondary: #1F7A6B;
+--secondary-light: #4FB3A0;
+--secondary-deep: #0F3D35;
   --font-sans: 'Satoshi', sans-serif;
   --font-heading: 'Clash Display', sans-serif;
 }
@@ -24,7 +31,7 @@
   body {
     @apply bg-black text-[#F2EFE9];
     font-family: var(--font-sans);
-    background-color: #000000;
+    background-color: var(--background);
     /* Ultra subtle grid */
     background-image: 
       linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),

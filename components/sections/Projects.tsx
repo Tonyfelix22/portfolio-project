@@ -51,9 +51,15 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="py-32 md:py-48 px-6 relative bg-black"
+      className="py-32 md:py-48 px-6 relative overflow-hidden bg-[#0B0A08]"
     >
-      <div className="max-w-7xl mx-auto">
+      {/* Emerald glow */}
+      <div
+        className="pointer-events-none absolute top-1/3 -right-40 h-[500px] w-[500px] rounded-full"
+        style={{ background: 'radial-gradient(circle, rgba(15,61,53,0.3), transparent 70%)' }}
+      />
+
+      <div className="max-w-7xl mx-auto relative z-10">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -98,7 +104,7 @@ export default function Projects() {
 
                   {/* Image Block */}
                   <div className="w-full md:w-3/5 relative z-10 group cursor-pointer">
-                    <div className="aspect-[4/3] md:aspect-[16/10] bg-[#050505] border border-[#F2EFE9]/10 rounded-2xl relative overflow-hidden flex items-center justify-center">
+                    <div className="aspect-[4/3] md:aspect-[16/10] bg-[#0E0C09] border border-[#F2EFE9]/10 group-hover:border-[#1F7A6B]/60 transition-colors duration-500 rounded-2xl relative overflow-hidden flex items-center justify-center">
                         {/* Minimal data-viz style placeholder */}
                         <div className="absolute inset-0 bg-[linear-gradient(45deg,rgba(212,175,55,0.03)_1px,transparent_1px)] bg-[size:30px_30px] transition-transform duration-700 group-hover:scale-105" />
                         
@@ -106,16 +112,16 @@ export default function Projects() {
                         {index % 2 === 0 ? (
                           <div className="w-32 h-32 rounded-full border border-[#D4AF37]/20 absolute animate-pulse" style={{ animationDuration: '4s' }} />
                         ) : (
-                          <div className="w-full h-px bg-[#D4AF37]/20 absolute rotate-45 transform origin-center" />
+                          <div className="w-full h-px bg-[#4FB3A0]/25 absolute rotate-45 transform origin-center" />
                         )}
 
-                        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black to-transparent z-10" />
+                        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#0B0A08] to-transparent z-10" />
                         
                         <div className="relative z-20 flex flex-col items-center gap-4 transition-transform duration-500 group-hover:scale-105">
-                          <p className="font-mono text-[10px] text-[#D4AF37]/60 tracking-[0.3em] uppercase">
+                          <p className="font-mono text-[10px] text-[#4FB3A0]/70 tracking-[0.3em] uppercase">
                             [ SYS_DATA_{index + 1} ]
                           </p>
-                          <div className="h-px w-12 bg-[#D4AF37]/40" />
+                          <div className="h-px w-12 bg-[#4FB3A0]/40" />
                         </div>
                     </div>
                   </div>
@@ -132,7 +138,7 @@ export default function Projects() {
                     {/* Tech Stack */}
                     <div className={`flex flex-wrap gap-2 mb-10 ${isEven ? 'md:justify-end' : 'justify-start'}`}>
                       {project.technologies.map(tech => (
-                        <span key={tech} className="text-[10px] font-mono tracking-widest uppercase text-[#D4AF37] px-4 py-1.5 border border-[#D4AF37]/20 rounded-full bg-[#D4AF37]/5">
+                        <span key={tech} className="text-[10px] font-mono tracking-widest uppercase text-[#4FB3A0] px-4 py-1.5 border border-[#1F7A6B]/40 rounded-full bg-[#0F3D35]/30">
                           {tech}
                         </span>
                       ))}
