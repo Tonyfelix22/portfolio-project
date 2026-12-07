@@ -1,12 +1,18 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Mail, Linkedin, Github, ArrowUpRight } from 'lucide-react'
+import { Mail, Linkedin, Github, ArrowUpRight, CheckCircle2 } from 'lucide-react'
 import { useState } from 'react'
+
+// Paste your Formspree URL here, for example 'https://formspree.io/f/abcdwxyz'.
+// Leave it empty to open the visitor's email app instead.
+const FORM_ENDPOINT = ''
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState(false)
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -22,28 +28,46 @@ export default function Contact() {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }))
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    setError(false)
 
-    const recipient = 'felixmaloba22@gmail.com'
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name}`)
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    )
-
-    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`
+    if (FORM_ENDPOINT) {
+      setSending(true)
+      try {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(formData),
+        })
+        if (!res.ok) throw new Error('failed')
+      } catch {
+        setError(true)
+        setSending(false)
+        return
+      }
+      setSending(false)
+    } else {
+      const recipient = 'felixmaloba22@gmail.com'
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name}`)
+      const body = encodeURIComponent(
+        `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+      )
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`
+    }
 
     setSubmitted(true)
-    setTimeout(() => {
-      setFormData({ name: '', email: '', message: '' })
-      setSubmitted(false)
-    }, 3000)
+    setFormData({ name: '', email: '', message: '' })
+    setTimeout(() => setSubmitted(false), 8000)
   }
 
   const socialLinks = [
     { icon: Linkedin, label: 'LinkedIn', url: 'https://www.linkedin.com/in/felix-maloba-47ab2240b/' },
     { icon: Github,   label: 'GitHub',   url: 'https://github.com/Tonyfelix22' },
   ]
+
+  const fieldClass =
+    'w-full bg-transparent border-0 pb-4 text-sm md:text-base font-medium tracking-wider text-[#F2EFE9] outline-none placeholder:uppercase placeholder:text-[#F2EFE9]/20'
 
   return (
     <section
@@ -79,12 +103,14 @@ export default function Contact() {
                   <input
                     type="text"
                     name="name"
+                    autoComplete="name"
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="YOUR NAME"
-                    className="w-full bg-transparent border-b border-[#F2EFE9]/10 pb-4 text-sm md:text-base font-medium tracking-widest uppercase text-[#F2EFE9] outline-none transition-colors focus:border-[#D4AF37] placeholder:text-[#F2EFE9]/20"
+                    className={fieldClass}
                     required
                   />
+                  <div className="absolute bottom-0 left-0 h-px w-full bg-[#F2EFE9]/10" />
                   <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#D4AF37] transition-all duration-500 group-focus-within:w-full" />
                 </div>
 
@@ -92,12 +118,14 @@ export default function Contact() {
                   <input
                     type="email"
                     name="email"
+                    autoComplete="email"
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="EMAIL ADDRESS"
-                    className="w-full bg-transparent border-b border-[#F2EFE9]/10 pb-4 text-sm md:text-base font-medium tracking-widest uppercase text-[#F2EFE9] outline-none transition-colors focus:border-[#D4AF37] placeholder:text-[#F2EFE9]/20"
+                    className={fieldClass}
                     required
                   />
+                  <div className="absolute bottom-0 left-0 h-px w-full bg-[#F2EFE9]/10" />
                   <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#D4AF37] transition-all duration-500 group-focus-within:w-full" />
                 </div>
 
@@ -108,22 +136,46 @@ export default function Contact() {
                     onChange={handleChange}
                     placeholder="PROJECT DETAILS OR INQUIRY"
                     rows={4}
-                    className="w-full bg-transparent border-b border-[#F2EFE9]/10 pb-4 text-sm md:text-base font-medium tracking-widest uppercase text-[#F2EFE9] outline-none transition-colors focus:border-[#D4AF37] placeholder:text-[#F2EFE9]/20 resize-none"
+                    className={`${fieldClass} resize-none`}
                     required
                   />
+                  <div className="absolute bottom-0 left-0 h-px w-full bg-[#F2EFE9]/10" />
                   <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#D4AF37] transition-all duration-500 group-focus-within:w-full" />
                 </div>
 
                 <button
                   type="submit"
-                  disabled={submitted}
+                  disabled={submitted || sending}
                   className="pill-button w-max group disabled:opacity-50"
                 >
                   <span className="relative z-10 flex items-center gap-3">
-                    {submitted ? 'TRANSMISSION SENT' : 'SEND MESSAGE'} 
-                    {!submitted && <ArrowUpRight size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />}
+                    {submitted ? 'MESSAGE SENT' : sending ? 'SENDING...' : 'SEND MESSAGE'}
+                    {!submitted && !sending && (
+                      <ArrowUpRight size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                    )}
                   </span>
                 </button>
+
+                {submitted && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    role="status"
+                    className="-mt-4 flex items-start gap-3 rounded-2xl border border-[#1F7A6B]/40 bg-[#0F3D35]/30 px-5 py-4"
+                  >
+                    <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#4FB3A0]" />
+                    <div>
+                      <p className="text-sm text-[#F2EFE9]">Thanks for reaching out.</p>
+                      <p className="text-sm text-[#8A8070]">I'll get back to you as soon as possible.</p>
+                    </div>
+                  </motion.div>
+                )}
+
+                {error && (
+                  <p className="-mt-4 text-sm text-[#C9806A]">
+                    Something went wrong. Please try again or email me directly.
+                  </p>
+                )}
               </form>
             </motion.div>
 

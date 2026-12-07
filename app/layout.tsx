@@ -13,23 +13,21 @@ export const metadata: Metadata = {
   description: 'Turning raw data into strategic clarity. Premium portfolio of an independent data strategist and analyst.',
   keywords: 'data strategist, data analyst, SQL, Python, Power BI, Tableau, analytics',
   generator: 'Next.js',
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
-  },
+icons: {
+  icon: [
+    {
+      url: 'https://res.cloudinary.com/die3d5pth/image/upload/w_32,h_32,c_fit/v1796619230/logo2_wbkqnp.png',
+      sizes: '32x32',
+      type: 'image/png',
+    },
+    {
+      url: 'https://res.cloudinary.com/die3d5pth/image/upload/w_192,h_192,c_fit/v1796619230/logo2_wbkqnp.png',
+      sizes: '192x192',
+      type: 'image/png',
+    },
+  ],
+  apple: 'https://res.cloudinary.com/die3d5pth/image/upload/w_180,h_180,c_pad,b_black/v1796619230/logo2_wbkqnp.png',
+},
 }
 
 export default function RootLayout({

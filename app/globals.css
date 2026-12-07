@@ -98,3 +98,23 @@
 .animate-float-minimal {
   animation: float-minimal 6s ease-in-out infinite;
 }
+
+input,
+textarea {
+  background: transparent;
+  color: var(--foreground);
+  color-scheme: dark;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+  -webkit-text-fill-color: #F2EFE9;
+  caret-color: #F2EFE9;
+  box-shadow: 0 0 0 1000px #0B0A08 inset;
+  -webkit-box-shadow: 0 0 0 1000px #0B0A08 inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
