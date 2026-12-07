@@ -19,11 +19,13 @@ icons: {
       url: 'https://res.cloudinary.com/die3d5pth/image/upload/w_32,h_32,c_fit/v1796619230/logo2_wbkqnp.png',
       sizes: '32x32',
       type: 'image/png',
+       media: '(prefers-color-scheme: light)',
     },
     {
       url: 'https://res.cloudinary.com/die3d5pth/image/upload/w_192,h_192,c_fit/v1796619230/logo2_wbkqnp.png',
       sizes: '192x192',
       type: 'image/png',
+      media: '(prefers-color-scheme: dark)',
     },
   ],
   apple: 'https://res.cloudinary.com/die3d5pth/image/upload/w_180,h_180,c_pad,b_black/v1796619230/logo2_wbkqnp.png',
