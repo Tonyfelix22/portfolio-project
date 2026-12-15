@@ -3,13 +3,15 @@ const IS_PROD = process.env.NODE_ENV === 'production'
 const DEBUG = process.env.NEXT_PUBLIC_TRACK_DEBUG === 'true'
 
 const SOCIAL = ['github.com', 'linkedin.com','gmail.com']
-const USER_ID = 't_sid'
+const SESSION_USER_ID = 't_sid'
 const T_SPENT_ON_WEB = 't_active'
 const T_SPENT_OFF_WEB = 't_away'
+const VISITOR_ID = 't_vid'
 
 type Meta = Record<string, string | number | boolean>
 
-//storage helper
+//storage helper helps to store and retrieve data from sessionStorage, which is a web storage mechanism that allows you to store key-value pairs in the browser's session. 
+// The data stored in sessionStorage is specific to the current session and is cleared when the page session ends (e.g., when the browser tab is closed).
 
 const store = {
   get(k: string) {
@@ -32,21 +34,42 @@ const store = {
 }
  //function to generate a unique id for events and sessions
 function uid(): string {
-  return typeof crypto !== 'undefined' && crypto.randomUUID
-    ? crypto.randomUUID()
-    : Math.random().toString(36).slice(2) + Date.now().toString(36)
+const chars ='ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789'
+const bytes = crypto.getRandomValues(new Uint8Array(16))
+return Array.from(bytes).map((b) => chars[b % chars.length]).join('')
+
 }
-//function to get id for the same person visiting different times or reloading the tab
+//function to get id for the person visiting different times or reloading the tab without closing them 
 function sessionId(): string {
-  let id = store.get(USER_ID)
+  let id = store.get(SESSION_USER_ID)
   if (!id) {
     id = uid()
-    store.set(USER_ID, id)
+    store.set(SESSION_USER_ID, id)
   }
   return id
 }
 
-/* ---------- device and browser ---------- */
+
+//funtion to assign the same id to a returning user on the same device
+function visitorId(): string {
+  let id = localStorage.getItem(VISITOR_ID)
+
+  if (!id) {
+    id = 'VIS-' + uid()
+    localStorage.setItem(VISITOR_ID, id)
+  }
+
+  return id
+}
+
+
+
+
+
+
+
+//function to detect the browser name based on the user agent string. It checks for specific patterns in the user agent string to identify popular browsers like Edge, Opera, Firefox, Samsung Internet, Chrome, and Safari.
+//  If none of these patterns match, it returns 'Other'.
 
 function browser(): string {
   const ua = navigator.userAgent
@@ -58,7 +81,7 @@ function browser(): string {
   if (/safari/i.test(ua)) return 'Safari'
   return 'Other'
 }
-
+//function to determine the operating system of the users device 
 function os(): string {
   const ua = navigator.userAgent
   if (/iphone|ipad|ipod/i.test(ua)) return 'iOS'
@@ -80,25 +103,7 @@ function deviceType(): string {
   return 'desktop'
 }
 
-let model: string | undefined
 
-function initModel() {
-  const ua = navigator.userAgent
-  if (/iphone/i.test(ua)) model = 'Apple iPhone'
-  else if (/ipad/i.test(ua)) model = 'Apple iPad'
-  else {
-    const m = ua.match(/Android[^;]*;\s*([^;)]+)/i)
-    if (m && m[1].trim().length > 1) model = m[1].trim()
-  }
-
-  const uad = (navigator as any).userAgentData
-  uad
-    ?.getHighEntropyValues?.(['model'])
-    .then((v: { model?: string }) => {
-      if (v.model) model = v.model
-    })
-    .catch(() => {})
-}
 
 //the sender /user 
 
@@ -121,7 +126,7 @@ function send(
     session_id: sessionId(),
     duration_s: duration,
     device_type: deviceType(),
-    device_model: model,
+    visitor_id: visitorId(),
     browser: browser(),
     os: os(),
     screen_w: screen.width,
@@ -180,7 +185,7 @@ function autoName(el: HTMLElement, text: string, href: string): string | undefin
 export function initTracking(): () => void {
   if (typeof window === 'undefined') return () => {}
 
-  initModel()
+  
 
   let activeMs = Number(store.get(T_SPENT_ON_WEB) ?? 0)
   let since = document.visibilityState === 'visible' ? Date.now() : 0
