@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
+import TrackingProvider from '@/components/trackingsystem'
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -43,6 +44,7 @@ export default function RootLayout({
         <link rel="preload" href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,300,400&f[]=clash-display@200,400,700,500,600,300&display=swap" as="style" />
       </head>
       <body className="antialiased bg-black text-[#F2EFE9] selection:bg-[#D4AF37]/30 selection:text-[#F2EFE9]">
+        <TrackingProvider />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

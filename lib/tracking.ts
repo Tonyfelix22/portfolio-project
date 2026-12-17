@@ -116,6 +116,9 @@ function send(
   if (typeof window === 'undefined') return
   if (navigator.doNotTrack === '1') return
 
+//these are the things that will be sent to the fast api endpoint
+
+
   const payload = {
     event_id: uid(),
     type,
@@ -158,18 +161,21 @@ export function trackPageview() {
 
 // click classifications
 
-function socialOf(href: string): string | undefined {
+function socialPlatform(href: string): string | undefined {
   try {
     const host = new URL(href).hostname.replace(/^www\./, '')
     const hit = SOCIAL.find((s) => host === s || host.endsWith('.' + s))
     return hit?.split('.')[0]
   } catch {
+    console.log( `[track] invalid url: ${href}`)
     return undefined
+    
   }
 }
 
 function autoName(el: HTMLElement, text: string, href: string): string | undefined {
   if (/explore.*work|view.*work|see.*work/i.test(text)) return 'explore_work_click'
+
   if (
     /\.pdf($|\?)/i.test(href) ||
     el.hasAttribute('download') ||
@@ -238,7 +244,7 @@ export function initTracking(): () => void {
     const text = (el.textContent ?? '').trim().slice(0, 50)
     const project = el.closest<HTMLElement>('[data-project]')?.dataset.project
 
-    const site = isLink ? socialOf(href) : undefined
+    const site = isLink ? socialPlatform(href) : undefined
     if (site) {
       send('event', 'social_click', { label: site, href: href.slice(0, 200) })
       store.set(T_SPENT_OFF_WEB, JSON.stringify({ site, t: Date.now() }))
